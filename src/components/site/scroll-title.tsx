@@ -21,12 +21,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * alone (+offset at the bottom edge, 0 at center, -offset at the top edge),
  * so the apparent direction flips automatically with scroll direction.
  *
- * Timing: the slide + fade is confined to the FIRST and LAST ~10% of the
- * viewport traversal. Across the broad central band (~10%→~90%) the title
- * sits at x=0 with full opacity — i.e. it reaches its resting place almost
- * immediately after entering and stays put until just before it leaves.
- * This keeps titles readable the moment they're on screen (no early
- * disappearing) while preserving the directional appear/disappear effect.
+ * Timing: the slide spans the FIRST ~35% and LAST ~35% of the viewport
+ * traversal, with a ~30% resting band in the middle where the title sits
+ * at x=0. This makes the motion slow and clearly visible from the moment
+ * a title enters (not just a flicker at the edges / near the navbar),
+ * while still letting it settle and stay readable across the reading zone.
+ * Opacity fades in quickly (first ~10%) and out only at the very end, so
+ * the title stays opaque while it slides — you see an opaque title drifting
+ * into place rather than disappearing early.
  */
 export function ScrollTitle({
   children,
@@ -54,7 +56,7 @@ export function ScrollTitle({
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const effectiveDistance = distance ?? (isMobile ? 64 : 140);
+  const effectiveDistance = distance ?? (isMobile ? 84 : 170);
 
   // Element's progress through the viewport: 0 = entering bottom,
   // 0.5 = centered, 1 = leaving top.
@@ -63,16 +65,18 @@ export function ScrollTitle({
     offset: ["start end", "end start"],
   });
 
-  // Horizontal travel, confined to the edges: slide in over the first 12%,
-  // stationary (x=0) across the readable band, slide out over the last 12%.
+  // Horizontal travel: slide in over the first 35%, rest at x=0 across the
+  // middle 30% (35%→65%), slide out over the last 35%. Slower + earlier than
+  // a thin edge band, so the motion is noticeable in both scroll directions.
   const x = useTransform(
     scrollYProgress,
-    [0, 0.12, 0.88, 1],
+    [0, 0.35, 0.65, 1],
     [effectiveDistance, 0, 0, -effectiveDistance]
   );
 
-  // Opacity: fade in over the first 10%, full across the middle, fade out
-  // over the last 10%.
+  // Opacity: fade in quickly over the first 10% (title is near the bottom,
+  // just entering), full across the broad middle, fade out only over the
+  // last 10%. The title stays opaque while it slides into place.
   const opacity = useTransform(
     scrollYProgress,
     [0, 0.1, 0.9, 1],

@@ -120,3 +120,30 @@ Stage Summary:
 - "software" in the hero headline now renders correctly with the navy→blue→sky gradient (fixed the background-clip:text parent/child split).
 - Solar-system orbit animation fully removed from the hero.
 - ScrollTitle timing rewritten so titles settle to their resting place almost immediately after entering and stay fully visible across the viewport, only sliding/fading at the extreme edges in both scroll directions — responsive (smaller slide on mobile).
+
+---
+Task ID: R3 (animation visibility iteration)
+Agent: Z.ai Code (main)
+Task: Make the title scroll-animations more noticeable — they were too fast and only triggered near the navbar. Start earlier, play on scroll-up as well as scroll-down.
+
+Work Log:
+- Diagnosed: the previous timing confined the slide+fade to the first/last ~10-12% of viewport traversal, so the motion was a brief flicker at the bottom edge and another right at the top (near the navbar). Across the broad reading zone the title was static → "barely noticeable / too fast / starts at navbar."
+- Rewrote src/components/site/scroll-title.tsx timing curves:
+  - x: [0, 0.35, 0.65, 1] → [distance, 0, 0, -distance]  (slide spans the FIRST 35% and LAST 35%, with a 30% resting band in the middle). Slower + starts the moment the title enters.
+  - opacity: [0, 0.1, 0.9, 1] → [0, 1, 1, 0]  (fades in over the first 10%, full across the middle 80%, fades out only over the last 10%). Title stays OPAQUE while it slides — you see a solid title drifting into place, not disappearing early.
+  - Decoupled opacity from x so the slide remains visible (and slow) even after the title is fully opaque.
+- Bumped the responsive slide distance for more presence: 170px desktop / 84px mobile (was 140 / 64).
+- Removed the explicit distance={120} from hero.tsx so the h1 uses the responsive default and gets a more noticeable slide.
+- Direction-awareness is unchanged and automatic via viewport progress: scroll-DOWN enters right / exits left; scroll-UP enters left / exits right. The wider 35% bands make the reversed motion clearly visible on scroll-up too.
+
+Verification (Agent Browser, desktop 1440x900):
+- Just entered bottom (prog 0.15): x=+109px, opacity 1 (opaque, sliding in from right).
+- Lower third (prog 0.24): x=+68px, opacity 1 (still sliding).
+- Centered (prog 0.50): x=0, opacity 1 (at rest).
+- Upper third (prog 0.76): x=-41px, opacity 1 (sliding out left).
+- Scroll-UP re-entry: title above viewport x=-102px → scrolled up x=-26px → center x=0 (re-enters from left, slides rightward). Confirmed motion plays in both directions.
+- Mobile (390x844): hero h1 opacity 1 + fits viewport on load; services title slide within 84px max, fits viewport, opacity 1.
+- `bun run lint` passes with zero errors; no runtime errors.
+
+Stage Summary:
+- Title scroll-animations are now slow and clearly visible, starting the moment a title enters the viewport (not just at the navbar), and they play on both scroll-down (enter right / exit left) and scroll-up (enter left / exit right). Titles stay opaque while sliding and settle to a 30% resting band in the middle so readability is preserved.

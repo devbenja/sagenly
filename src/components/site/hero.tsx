@@ -85,7 +85,6 @@ export function Hero() {
 
         <ScrollTitle
           as="h1"
-          distance={120}
           className="font-display text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-navy sm:text-6xl md:text-7xl"
         >
           <Word text="We" delay={0.05} />{" "}
