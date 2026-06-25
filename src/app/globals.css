@@ -161,12 +161,16 @@
   text-wrap: pretty;
 }
 
-/* Brand gradient text: navy -> blue -> sky */
+/* Brand gradient text: navy -> blue -> sky.
+   -webkit-text-fill-color is set so the gradient stays visible even when
+   a `filter` or `opacity` animation is applied to the same element (which
+   can otherwise reset the clipped fill). */
 .gradient-text {
   background: linear-gradient(100deg, #042c53 0%, #185fa5 45%, #378add 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Emerald-accent gradient text */
@@ -175,6 +179,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ---------- Surfaces ---------- */

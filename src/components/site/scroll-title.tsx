@@ -6,7 +6,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * ScrollTitle — a heading that slides in from one side and out the other,
@@ -17,28 +17,44 @@ import { useRef, type ReactNode } from "react";
  *  - Scrolling UP    : enters from the LEFT  (top of viewport),
  *                      exits to the RIGHT (bottom of viewport)
  *
- * This direction-awareness falls out of the element's viewport position
- * alone: the horizontal offset is a function of scroll progress
- * (+offset at the bottom edge, 0 at center, -offset at the top edge), so
- * the side the title appears from is simply whichever edge it enters —
- * which is governed by scroll direction. It also fades in near the center
- * and fades out near the edges, so titles genuinely "appear and disappear"
- * as you scroll past them in either direction. Layout space is preserved
- * (only transforms/opacity move), so the page flow never collapses.
+ * The horizontal offset is a function of the element's viewport progress
+ * alone (+offset at the bottom edge, 0 at center, -offset at the top edge),
+ * so the apparent direction flips automatically with scroll direction.
+ *
+ * Timing: the slide + fade is confined to the FIRST and LAST ~10% of the
+ * viewport traversal. Across the broad central band (~10%→~90%) the title
+ * sits at x=0 with full opacity — i.e. it reaches its resting place almost
+ * immediately after entering and stays put until just before it leaves.
+ * This keeps titles readable the moment they're on screen (no early
+ * disappearing) while preserving the directional appear/disappear effect.
  */
 export function ScrollTitle({
   children,
   className,
-  distance = 140,
+  distance,
   as: Tag = "h2",
 }: {
   children: ReactNode;
   className?: string;
+  /** Horizontal slide distance in px. Defaults to a responsive value. */
   distance?: number;
   as?: "h1" | "h2" | "h3" | "p" | "span";
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+
+  // Responsive distance: smaller on narrow screens so the slide never feels
+  // excessive on mobile.
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const effectiveDistance = distance ?? (isMobile ? 64 : 140);
 
   // Element's progress through the viewport: 0 = entering bottom,
   // 0.5 = centered, 1 = leaving top.
@@ -47,21 +63,20 @@ export function ScrollTitle({
     offset: ["start end", "end start"],
   });
 
-  // Horizontal travel: +distance at the bottom edge (entering from right
-  // when scrolling down), 0 at center, -distance at the top edge (exiting
-  // left when scrolling down). Scrolling up reverses which edge is the
-  // entry/exit, so the apparent direction flips automatically.
+  // Horizontal travel, confined to the edges: slide in over the first 12%,
+  // stationary (x=0) across the readable band, slide out over the last 12%.
   const x = useTransform(
     scrollYProgress,
-    [0, 0.5, 1],
-    [distance, 0, -distance]
+    [0, 0.12, 0.88, 1],
+    [effectiveDistance, 0, 0, -effectiveDistance]
   );
 
-  // Opacity: fade in on entry, full while centered, fade out on exit.
+  // Opacity: fade in over the first 10%, full across the middle, fade out
+  // over the last 10%.
   const opacity = useTransform(
     scrollYProgress,
-    [0, 0.18, 0.42, 0.58, 0.82, 1],
-    [0, 1, 1, 1, 1, 0]
+    [0, 0.1, 0.9, 1],
+    [0, 1, 1, 0]
   );
 
   if (reduce) {

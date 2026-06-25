@@ -97,3 +97,26 @@ Stage Summary:
 - Navbar is now full-width and uses the Sage.png logo.
 - Section titles (and the hero h1) now appear/disappear horizontally based on scroll direction (right->left on scroll down, left->right on scroll up) via the new ScrollTitle component.
 - All scroll/parallax animations retained; contact form and database persistence still functional; responsive + sticky footer verified.
+
+---
+Task ID: R2 (refinement iteration)
+Agent: Z.ai Code (main)
+Task: Fix three issues — (a) titles disappear before reaching the readable position, (b) remove the solar-system orbit animation in the hero, (c) the word "software" in the hero headline doesn't appear.
+
+Work Log:
+- Diagnosed the "software" invisibility bug: the `gradient-text` class (background-clip:text + color:transparent) was applied to a PARENT <span>, while the actual text lived in the CHILD motion.span (Word component). background-clip:text only clips to text nodes directly inside the same element, so the gradient clipped to nothing and the child inherited color:transparent → invisible. Fix: added a `className` prop to Word and moved `gradient-text` onto the Word's own motion.span so background + text share one element. Also added `-webkit-text-fill-color: transparent` to the `.gradient-text` / `.gradient-text-emerald` CSS rules so the gradient survives the `filter`/`opacity` animation on the same element.
+- Removed the solar-system orbit visual from hero.tsx entirely (concentric border rings + spinning node dots + the yOrbit/rotateOrbit scroll transforms). The hero now relies on the parallax background + floating tech chips.
+- Fixed title timing in scroll-title.tsx: previously opacity ramped [0,0.18,0.42,0.58,0.82,1]→[0,1,1,1,1,0] and x slid across [0,0.5,1]→[distance,0,-distance], so the title was still mid-slide/offset when it reached the readable zone and faded too early on some screens. New curves confine the slide+fade to the extreme edges: x = [0,0.12,0.88,1]→[distance,0,0,-distance] and opacity = [0,0.1,0.9,1]→[0,1,1,0]. The title now reaches x=0/opacity 1 within the first ~10% of viewport traversal and stays fully in place until the last ~10% — no more early disappearing. Direction-awareness (enter right/exit left on scroll-down, reversed on scroll-up) is preserved automatically via viewport progress.
+- Made the slide distance responsive: added a matchMedia("(max-width: 640px)") check so mobile uses a 64px slide vs 140px on desktop, keeping the effect subtle on narrow screens. Hero h1 distance prop (120) still respected.
+
+Verification (Agent Browser):
+- "software" word: now has gradient-text on its own span; computed -webkit-text-fill-color is transparent (gradient active). VLM confirmed "software is visible and styled with a blue gradient."
+- Solar system: document.querySelectorAll('.animate-spin-slow') returns 0 (all orbit rings/nodes removed). VLM confirmed "no orbit ring animations behind headline."
+- Title timing: centered services h2 = opacity 1, transform none (x=0); scrolled down 250px (title at centerY 200, near top) = still opacity 1. Visible band confirmed across the whole readable viewport.
+- Mobile (390x844): hero h1 opacity 1, fitsViewport true; services h2 opacity 1, right=326 <= 390 (fits). VLM confirmed mobile hero readable, "software" gradient visible, no orbit rings, layout good.
+- `bun run lint` passes with zero errors; dev log shows clean compiles.
+
+Stage Summary:
+- "software" in the hero headline now renders correctly with the navy→blue→sky gradient (fixed the background-clip:text parent/child split).
+- Solar-system orbit animation fully removed from the hero.
+- ScrollTitle timing rewritten so titles settle to their resting place almost immediately after entering and stay fully visible across the viewport, only sliding/fading at the extreme edges in both scroll directions — responsive (smaller slide on mobile).

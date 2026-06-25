@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowDown, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollTitle } from "./scroll-title";
+import { cn } from "@/lib/utils";
 
 const FLOAT_CHIPS = [
   { label: "Next.js", x: "-32%", y: "-18%", delay: 0 },
@@ -28,8 +29,6 @@ export function Hero() {
   const yContent = useTransform(scrollYProgress, [0, 1], ["0%", "42%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const yOrbit = useTransform(scrollYProgress, [0, 1], ["0%", "-26%"]);
-  const rotateOrbit = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <section
@@ -37,28 +36,6 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pt-28 pb-24 sm:px-6"
     >
-      {/* Orbiting visual behind headline */}
-      <motion.div
-        aria-hidden
-        style={{ y: reduce ? 0 : yOrbit, rotate: reduce ? 0 : rotateOrbit }}
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2"
-      >
-        <div className="absolute inset-0 rounded-full border border-navy/10" />
-        <div className="absolute inset-[12%] rounded-full border border-blue/10" />
-        <div className="absolute inset-[26%] rounded-full border border-sky/10" />
-        <div className="absolute inset-[40%] rounded-full border border-emerald/15" />
-        {/* Orbiting nodes */}
-        <div className="absolute inset-0 animate-spin-slow">
-          <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-blue shadow-[0_0_18px_rgba(24,95,165,0.8)]" />
-        </div>
-        <div className="absolute inset-[12%] animate-spin-slow [animation-direction:reverse] [animation-duration:34s]">
-          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-sky shadow-[0_0_16px_rgba(55,138,221,0.8)]" />
-        </div>
-        <div className="absolute inset-[26%] animate-spin-slow [animation-duration:42s]">
-          <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-emerald shadow-[0_0_14px_rgba(29,158,117,0.8)]" />
-        </div>
-      </motion.div>
-
       {/* Floating tech chips */}
       {!reduce &&
         FLOAT_CHIPS.map((c) => (
@@ -113,9 +90,7 @@ export function Hero() {
         >
           <Word text="We" delay={0.05} />{" "}
           <Word text="build" delay={0.12} />{" "}
-          <span className="gradient-text">
-            <Word text="software" delay={0.2} />
-          </span>
+          <Word text="software" delay={0.2} className="gradient-text" />
           <br className="hidden sm:block" />{" "}
           <Word text="ambitious" delay={0.3} />{" "}
           <Word text="teams" delay={0.38} />{" "}
@@ -202,13 +177,21 @@ export function Hero() {
   );
 }
 
-function Word({ text, delay }: { text: string; delay: number }) {
+function Word({
+  text,
+  delay,
+  className,
+}: {
+  text: string;
+  delay: number;
+  className?: string;
+}) {
   return (
     <motion.span
       initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ delay, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="inline-block"
+      className={cn("inline-block", className)}
     >
       {text}
     </motion.span>
