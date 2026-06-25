@@ -99,7 +99,7 @@ export function Contact() {
     } catch {
       toast({
         title: "Something went wrong",
-        description: "Please try again or email hello@axiom.studio.",
+        description: "Please try again or email hello@sagenly.com.",
         variant: "destructive",
       });
     } finally {
@@ -133,8 +133,8 @@ export function Contact() {
                 <MetaRow
                   icon={Mail}
                   label="Email"
-                  value="hello@axiom.studio"
-                  href="mailto:hello@axiom.studio"
+                  value="hello@sagenly.com"
+                  href="mailto:hello@sagenly.com"
                 />
                 <MetaRow
                   icon={Clock}
@@ -155,10 +155,10 @@ export function Contact() {
             </Reveal>
 
             <Reveal from="up" delay={0.2}>
-              <div className="mt-8 rounded-2xl border border-white/10 bg-card/40 p-5 backdrop-blur-sm">
+              <div className="mt-8 rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-sm backdrop-blur-sm">
                 <p className="text-sm text-muted-foreground">
                   Prefer async? Book a{" "}
-                  <span className="font-medium text-foreground">
+                  <span className="font-medium text-navy">
                     25-minute scoping call
                   </span>{" "}
                   and we&rsquo;ll come with questions, not a pitch.
@@ -166,7 +166,7 @@ export function Contact() {
                 <Button
                   asChild
                   variant="outline"
-                  className="mt-4 w-full rounded-full border-white/15 bg-white/5 hover:bg-white/10"
+                  className="mt-4 w-full rounded-full border-navy/15 bg-white/60 hover:bg-white"
                 >
                   <a href="#contact">
                     Book a scoping call
@@ -179,9 +179,9 @@ export function Contact() {
 
           {/* Right: form */}
           <Reveal from="up" delay={0.1}>
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 backdrop-blur-md sm:p-8">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand/15 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-magenta/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-6 shadow-sm backdrop-blur-md sm:p-8">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-emerald/10 blur-3xl" />
 
               <AnimatePresence mode="wait">
                 {done ? (
@@ -192,10 +192,10 @@ export function Contact() {
                     exit={{ opacity: 0 }}
                     className="relative flex min-h-[420px] flex-col items-center justify-center text-center"
                   >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-brand/30 bg-brand/10">
-                      <CheckCircle2 className="h-8 w-8 text-brand" />
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue/30 bg-blue/10">
+                      <CheckCircle2 className="h-8 w-8 text-blue" />
                     </div>
-                    <h3 className="mt-6 font-display text-2xl font-semibold">
+                    <h3 className="mt-6 font-display text-2xl font-semibold text-navy">
                       Brief received.
                     </h3>
                     <p className="mt-2 max-w-sm text-pretty text-muted-foreground">
@@ -204,7 +204,7 @@ export function Contact() {
                     </p>
                     <Button
                       variant="outline"
-                      className="mt-6 rounded-full border-white/15 bg-white/5 hover:bg-white/10"
+                      className="mt-6 rounded-full border-navy/15 bg-white/60 hover:bg-white"
                       onClick={() => setDone(false)}
                     >
                       Send another
@@ -225,7 +225,7 @@ export function Contact() {
                         <Input
                           {...register("name")}
                           placeholder="Jordan Lee"
-                          className="h-11 rounded-xl border-white/10 bg-background/60"
+                          className="h-11 rounded-xl border-navy/10 bg-white/80"
                         />
                       </Field>
                       <Field label="Email" error={errors.email?.message}>
@@ -233,7 +233,7 @@ export function Contact() {
                           {...register("email")}
                           type="email"
                           placeholder="jordan@company.com"
-                          className="h-11 rounded-xl border-white/10 bg-background/60"
+                          className="h-11 rounded-xl border-navy/10 bg-white/80"
                         />
                       </Field>
                     </div>
@@ -245,7 +245,7 @@ export function Contact() {
                       <Input
                         {...register("company")}
                         placeholder="Acme Inc."
-                        className="h-11 rounded-xl border-white/10 bg-background/60"
+                        className="h-11 rounded-xl border-navy/10 bg-white/80"
                       />
                     </Field>
 
@@ -262,7 +262,7 @@ export function Contact() {
                             })
                           }
                         >
-                          <SelectTrigger className="h-11 rounded-xl border-white/10 bg-background/60">
+                          <SelectTrigger className="h-11 rounded-xl border-navy/10 bg-white/80">
                             <SelectValue placeholder="Choose one" />
                           </SelectTrigger>
                           <SelectContent>
@@ -283,7 +283,7 @@ export function Contact() {
                             })
                           }
                         >
-                          <SelectTrigger className="h-11 rounded-xl border-white/10 bg-background/60">
+                          <SelectTrigger className="h-11 rounded-xl border-navy/10 bg-white/80">
                             <SelectValue placeholder="Choose one" />
                           </SelectTrigger>
                           <SelectContent>
@@ -305,7 +305,7 @@ export function Contact() {
                         {...register("message")}
                         rows={5}
                         placeholder="A few sentences on the problem, who it's for, and any timeline or constraints. Links welcome."
-                        className="rounded-xl border-white/10 bg-background/60"
+                        className="rounded-xl border-navy/10 bg-white/80"
                       />
                     </Field>
 
@@ -317,7 +317,7 @@ export function Contact() {
                       <Button
                         type="submit"
                         disabled={submitting}
-                        className="h-11 w-full rounded-full bg-brand px-7 text-brand-foreground hover:bg-brand/90 hover:shadow-[0_0_30px_oklch(0.82_0.19_145/50%)] sm:w-auto"
+                        className="h-11 w-full rounded-full bg-blue px-7 text-white hover:bg-navy hover:shadow-[0_0_30px_rgba(24,95,165,0.35)] sm:w-auto"
                       >
                         {submitting ? (
                           <>
@@ -377,15 +377,15 @@ function MetaRow({
   href?: string;
 }) {
   const content = (
-    <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-card/40 p-4 transition-colors hover:border-white/20">
-      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-brand/10">
-        <Icon className="h-4 w-4 text-brand" />
+    <div className="flex items-center gap-4 rounded-xl border border-navy/10 bg-white/70 p-4 shadow-sm transition-colors hover:border-blue/30">
+      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-navy/10 bg-blue/10">
+        <Icon className="h-4 w-4 text-blue" />
       </div>
       <div>
         <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
           {label}
         </div>
-        <div className="text-sm font-medium text-foreground">{value}</div>
+        <div className="text-sm font-medium text-navy">{value}</div>
       </div>
     </div>
   );

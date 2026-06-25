@@ -22,8 +22,7 @@ function useFinePointer() {
 
 /**
  * A soft glow that follows the cursor (desktop / fine-pointer only).
- * Adds a sense of interactivity to the dark canvas. Hidden on touch
- * devices and when the user prefers reduced motion.
+ * Tuned for the light Sagenly theme — a subtle sky/blue tint.
  */
 export function CursorGlow() {
   const reduce = useReducedMotion();
@@ -69,10 +68,10 @@ export function CursorGlow() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[55] h-[600px] w-[600px] rounded-full opacity-50 blur-[100px]"
+      className="pointer-events-none fixed left-0 top-0 z-[55] h-[600px] w-[600px] rounded-full opacity-40 blur-[90px]"
       style={{
         background:
-          "radial-gradient(circle at center, oklch(0.82 0.19 145 / 0.18), oklch(0.8 0.16 70 / 0.08) 40%, transparent 70%)",
+          "radial-gradient(circle at center, rgba(55,138,221,0.18), rgba(24,95,165,0.08) 40%, transparent 70%)",
       }}
     />
   );

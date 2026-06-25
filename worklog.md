@@ -63,3 +63,37 @@ Stage Summary:
 - Scroll animations work in both directions (Reveal/Counter use `once: false` and re-trigger on scroll up); parallax is implemented via Framer Motion useScroll/useTransform on the background auroras, hero, process timeline, work images, and testimonials.
 - The fixed ParallaxBackground cross-fades emerald → amber → magenta auroras as the user scrolls, so the background combines with whichever section is on screen.
 - Sticky footer verified; contact submissions persist to the database.
+
+---
+Task ID: R1 (rebrand iteration)
+Agent: Z.ai Code (main)
+Task: Rebrand the site to "Sagenly" with a new light color palette (Navy #042C53 / Blue #185FA5 / Sky #378ADD / Ice #E6F1FB / White #FFFFFF / Emerald #1D9E75), replace the blurred background with a crisp non-blurred parallax background, make the navbar full-width using the uploaded Sage.png logo, and add scroll-direction-aware appear/disappear animations to title texts.
+
+Work Log:
+- Viewed the uploaded logo at /home/z/my-project/upload/Sage.png (1400x380 PNG). VLM analysis: "Sagenly" wordmark with a green dot over the "i", white/light-blue text on a solid navy background. Copied to /home/z/my-project/public/Sage.png for use as the brand mark.
+- Rewrote src/app/globals.css: replaced the dark warm-charcoal oklch theme with the exact Sagenly hex palette. Light surfaces (ice background #eef5fc, white cards), navy text, blue primary, sky/emerald accents. Defined brand tokens --navy/--blue/--sky/--ice/--emerald and mapped --brand->blue. Updated scrollbar, selection, gradient-text, glass, grid/dots, and all keyframes for the light theme. Removed the .grain overlay usage.
+- Updated src/app/layout.tsx: metadata rebranded to "Sagenly — Software Studio for Ambitious Teams", favicon set to /Sage.png, removed the `dark` class and grain class from <body>.
+- Rewrote src/components/site/parallax-background.tsx: removed all blurred aurora blobs. New crisp background = ice->white vertical wash + parallax navy grid (masked) + parallax dotted field + three outlined geometric shapes (navy ring top-left, sky rounded square right, emerald square bottom-left) that drift + cross-fade through scroll + thin accent lines (sky/emerald). No heavy blur. Top/bottom fades for navbar/footer legibility.
+- Created src/components/site/scroll-title.tsx: a heading that slides in from one side and out the other based on scroll direction. Key insight: the horizontal offset is a function of viewport progress alone (+distance at the bottom edge, 0 at center, -distance at the top edge), so scrolling DOWN makes the title enter from the right and exit left, while scrolling UP enters from the left and exits right — automatically, with no velocity tracking. Fades in/out at the edges. Honors prefers-reduced-motion (static render).
+- Rewrote src/components/site/navbar.tsx: full-width bar (edge-to-edge, px responsive) instead of the centered max-width pill. Uses next/image with /Sage.png as the logo (navy chip). Centered desktop link cluster, full-width glass-strong background on scroll, mobile sheet menu retained.
+- Updated src/components/site/section-heading.tsx: the <h2> now renders via ScrollTitle so every section title animates in/out by scroll direction.
+- Rewrote src/components/site/hero.tsx for light theme: navy headline via ScrollTitle, orbiting nodes in blue/sky/emerald, glass chips, blue CTA. Rebranded copy to Sagenly.
+- Rewrote all content sections for the light theme + Sagenly brand: marquee, services (navy/blue/sky/emerald accent system), process (gradient line blue->sky->emerald), work (parallax case studies, navy/sky/emerald accents), stats, studio, testimonials, tech-stack, contact (hello@sagenly.com), footer (navy->blue CTA card, Sagenly wordmark watermark, newsletter).
+- Updated cursor-glow (sky/blue tint) and scroll-progress (navy->blue->sky) for the light theme. Left reveal.tsx unchanged (color-agnostic).
+- Fixed an initial ScrollTitle bug: an early version multiplied the offset by a scroll-velocity "direction" value that defaulted to 0 when idle, zeroing out the slide. Simplified to use the base offset curve directly (direction-awareness is automatic from viewport position). Verified the full cycle with Agent Browser: below viewport = translateX(+140)/opacity 0; centered = translateX(0)/opacity 1; scrolled-down-past = translateX(-140)/opacity 0; scrolling back up reverses correctly.
+
+Verification (Agent Browser end-to-end):
+- Page title = "Sagenly — Software Studio for Ambitious Teams"; no runtime errors.
+- Navbar full-width confirmed on desktop (navLeft 0, navRight 1440 = body width) and mobile (0 -> 390). Logo loads (134x36).
+- ScrollTitle cycle verified in both directions via inline-style inspection (translateX +140 / 0 / -140 with opacity 0/1/0).
+- VLM confirmed: light ice-tinted background, crisp geometric outlines (not blurred blobs), navy headline, full-width navbar with Sagenly logo, 6 service cards with blue/sky/emerald accents — no rendering problems.
+- Contact form golden path still works: filled all fields, selected dropdowns, submitted -> POST /api/contact 200 -> "Brief received" success state -> Prisma INSERT confirmed in dev.log.
+- Mobile (390x844): full-width navbar, sticky footer at page bottom (footerBottom === pageHeight 16336), mobile menu toggle present.
+- `bun run lint` passes with zero errors.
+
+Stage Summary:
+- Site fully rebranded from AXIOM Studio to Sagenly with the requested light palette.
+- Blurred aurora background replaced by a crisp parallax geometric background (grid, outlined shapes, accent lines) that still shifts/cross-fades with scroll.
+- Navbar is now full-width and uses the Sage.png logo.
+- Section titles (and the hero h1) now appear/disappear horizontally based on scroll direction (right->left on scroll down, left->right on scroll up) via the new ScrollTitle component.
+- All scroll/parallax animations retained; contact form and database persistence still functional; responsive + sticky footer verified.

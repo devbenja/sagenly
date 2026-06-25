@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import {
   Code2,
   BrainCircuit,
@@ -20,7 +19,7 @@ type Service = {
   tagline: string;
   description: string;
   bullets: string[];
-  accent: "brand" | "amber" | "magenta";
+  accent: "blue" | "sky" | "emerald";
   span: string;
 };
 
@@ -32,7 +31,7 @@ const SERVICES: Service[] = [
     description:
       "High-performance Next.js platforms, dashboards, and marketplaces engineered for scale — sub-second loads, edge-rendered, fully typed.",
     bullets: ["Next.js + React", "Edge / Serverless", "Design systems"],
-    accent: "brand",
+    accent: "blue",
     span: "lg:col-span-2 lg:row-span-2",
   },
   {
@@ -42,7 +41,7 @@ const SERVICES: Service[] = [
     description:
       "Custom copilots, retrieval pipelines, and agents wired into your data — shipped responsibly with evals and guardrails.",
     bullets: ["LLM apps", "RAG pipelines", "Evals & guardrails"],
-    accent: "amber",
+    accent: "sky",
     span: "lg:col-span-2",
   },
   {
@@ -52,7 +51,7 @@ const SERVICES: Service[] = [
     description:
       "Token-driven component libraries your whole org can build with.",
     bullets: ["Tokens", "Component libs", "Docs"],
-    accent: "magenta",
+    accent: "emerald",
     span: "",
   },
   {
@@ -62,7 +61,7 @@ const SERVICES: Service[] = [
     description:
       "CI/CD, IaC, observability, and zero-downtime deploys on AWS, GCP, or Vercel.",
     bullets: ["CI/CD", "IaC", "Observability"],
-    accent: "brand",
+    accent: "blue",
     span: "",
   },
   {
@@ -72,7 +71,7 @@ const SERVICES: Service[] = [
     description:
       "React Native and Expo apps that feel native, shipped to iOS and Android from a shared core.",
     bullets: ["React Native", "Expo", "Offline-first"],
-    accent: "amber",
+    accent: "sky",
     span: "lg:col-span-2",
   },
   {
@@ -82,40 +81,42 @@ const SERVICES: Service[] = [
     description:
       "Streaming pipelines, warehouses, and analytics layers that turn raw events into decisions.",
     bullets: ["ETL/ELT", "Warehouses", "Realtime"],
-    accent: "magenta",
+    accent: "emerald",
     span: "",
   },
 ];
 
 const ACCENT_MAP = {
-  brand: {
-    text: "text-brand",
-    bg: "bg-brand/10",
-    ring: "group-hover:border-brand/50",
-    glow: "group-hover:shadow-[0_24px_80px_-24px_oklch(0.82_0.19_145/0.5)]",
-    dot: "bg-brand",
-    grad: "from-brand/20 to-transparent",
+  blue: {
+    text: "text-blue",
+    bg: "bg-blue/10",
+    ring: "group-hover:border-blue/40",
+    glow: "group-hover:shadow-[0_24px_60px_-24px_rgba(24,95,165,0.3)]",
+    dot: "bg-blue",
+    grad: "from-blue/12 to-transparent",
+    glowColor: "rgba(24,95,165,0.18)",
   },
-  amber: {
-    text: "text-amber",
-    bg: "bg-amber/10",
-    ring: "group-hover:border-amber/50",
-    glow: "group-hover:shadow-[0_24px_80px_-24px_oklch(0.8_0.16_70/0.5)]",
-    dot: "bg-amber",
-    grad: "from-amber/20 to-transparent",
+  sky: {
+    text: "text-sky",
+    bg: "bg-sky/10",
+    ring: "group-hover:border-sky/40",
+    glow: "group-hover:shadow-[0_24px_60px_-24px_rgba(55,138,221,0.3)]",
+    dot: "bg-sky",
+    grad: "from-sky/12 to-transparent",
+    glowColor: "rgba(55,138,221,0.18)",
   },
-  magenta: {
-    text: "text-magenta",
-    bg: "bg-magenta/10",
-    ring: "group-hover:border-magenta/50",
-    glow: "group-hover:shadow-[0_24px_80px_-24px_oklch(0.66_0.23_350/0.5)]",
-    dot: "bg-magenta",
-    grad: "from-magenta/20 to-transparent",
+  emerald: {
+    text: "text-emerald",
+    bg: "bg-emerald/10",
+    ring: "group-hover:border-emerald/40",
+    glow: "group-hover:shadow-[0_24px_60px_-24px_rgba(29,158,117,0.3)]",
+    dot: "bg-emerald",
+    grad: "from-emerald/12 to-transparent",
+    glowColor: "rgba(29,158,117,0.18)",
   },
 } as const;
 
 export function Services() {
-  const reduce = useReducedMotion();
   return (
     <section id="services" className="relative z-10 px-4 py-24 sm:px-6 sm:py-32">
       <div className="mx-auto max-w-6xl">
@@ -143,7 +144,7 @@ export function Services() {
               >
                 <div
                   className={cn(
-                    "card-hover relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-5 backdrop-blur-sm sm:p-6",
+                    "card-hover relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-sm backdrop-blur-sm sm:p-6",
                     a.glow,
                     a.ring
                   )}
@@ -156,21 +157,15 @@ export function Services() {
                     )}
                   />
                   {/* corner accent */}
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                    style={{
-                      background:
-                        s.accent === "brand"
-                          ? "oklch(0.82 0.19 145 / 0.25)"
-                          : s.accent === "amber"
-                          ? "oklch(0.8 0.16 70 / 0.25)"
-                          : "oklch(0.66 0.23 350 / 0.25)",
-                    }}
+                  <div
+                    className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                    style={{ background: a.glowColor }}
                   />
 
                   <div className="relative z-10 flex items-center justify-between">
                     <div
                       className={cn(
-                        "flex h-11 w-11 items-center justify-center rounded-xl border border-white/10",
+                        "flex h-11 w-11 items-center justify-center rounded-xl border border-navy/10",
                         a.bg
                       )}
                     >
@@ -193,7 +188,7 @@ export function Services() {
                     </div>
                     <h3
                       className={cn(
-                        "mt-2 font-display font-semibold tracking-tight",
+                        "mt-2 font-display font-semibold tracking-tight text-navy",
                         isFeature ? "text-2xl sm:text-3xl" : "text-xl"
                       )}
                     >
@@ -213,7 +208,7 @@ export function Services() {
                     {s.bullets.map((b) => (
                       <li
                         key={b}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-foreground/70"
+                        className="rounded-full border border-navy/10 bg-ice/60 px-2.5 py-1 text-[11px] font-medium text-navy/70"
                       >
                         {b}
                       </li>
@@ -231,7 +226,7 @@ export function Services() {
             Not sure which fits?{" "}
             <a
               href="#contact"
-              className="font-medium text-brand underline-offset-4 hover:underline"
+              className="font-medium text-blue underline-offset-4 hover:underline"
             >
               Tell us what you&rsquo;re building
             </a>{" "}

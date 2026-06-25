@@ -105,7 +105,7 @@ export function Process() {
           {/* Vertical track */}
           <div
             aria-hidden
-            className="absolute left-[27px] top-2 bottom-2 w-px bg-white/10 sm:left-1/2 sm:-translate-x-1/2"
+            className="absolute left-[27px] top-2 bottom-2 w-px bg-navy/12 sm:left-1/2 sm:-translate-x-1/2"
           />
           {/* Animated gradient fill */}
           <motion.div
@@ -115,7 +115,7 @@ export function Process() {
                 ? undefined
                 : { scaleY: lineScale, opacity: lineGlow }
             }
-            className="absolute left-[27px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-brand via-amber to-magenta sm:left-1/2 sm:-translate-x-1/2"
+            className="absolute left-[27px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-blue via-sky to-emerald sm:left-1/2 sm:-translate-x-1/2"
           />
 
           <div className="flex flex-col gap-10 sm:gap-16">
@@ -144,11 +144,11 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
       {/* Node */}
       <div className="absolute left-0 top-0 z-10 sm:left-1/2 sm:-translate-x-1/2">
         <Reveal from="none" amount={0.6}>
-          <div className="relative flex h-[56px] w-[56px] items-center justify-center rounded-full border border-white/15 bg-background">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-brand/20 to-transparent" />
-            <Icon className="relative h-5 w-5 text-brand" />
+          <div className="relative flex h-[56px] w-[56px] items-center justify-center rounded-full border border-navy/15 bg-white shadow-sm">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue/15 to-transparent" />
+            <Icon className="relative h-5 w-5 text-blue" />
             {/* pulse */}
-            <span className="absolute inset-0 rounded-full border border-brand/30 animate-pulse-ring" />
+            <span className="absolute inset-0 rounded-full border border-blue/30 animate-pulse-ring" />
           </div>
         </Reveal>
       </div>
@@ -166,9 +166,9 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
         <Reveal
           from={isLeft ? "left" : "right"}
           amount={0.4}
-          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-5 backdrop-blur-sm transition-colors hover:border-white/20 sm:p-6"
+          className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-sm backdrop-blur-sm transition-colors hover:border-blue/30 sm:p-6"
         >
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ice/60 to-transparent" />
           <div className="relative">
             <div
               className={cn(
@@ -176,13 +176,13 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
                 isLeft && "sm:flex-row-reverse"
               )}
             >
-              <span className="font-mono text-xs text-brand">{phase.no}</span>
-              <span className="h-px w-6 bg-gradient-to-r from-brand to-transparent" />
+              <span className="font-mono text-xs text-blue">{phase.no}</span>
+              <span className="h-px w-6 bg-gradient-to-r from-blue to-transparent" />
               <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 {phase.duration}
               </span>
             </div>
-            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-navy">
               {phase.title}
             </h3>
             <p className="mt-2 text-pretty text-sm text-muted-foreground sm:text-base">
@@ -197,7 +197,7 @@ function PhaseRow({ phase, index }: { phase: Phase; index: number }) {
               {phase.deliverables.map((d) => (
                 <li
                   key={d}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-foreground/70"
+                  className="rounded-full border border-navy/10 bg-ice/60 px-2.5 py-1 text-[11px] font-medium text-navy/70"
                 >
                   {d}
                 </li>

@@ -48,12 +48,12 @@ export function TechStack() {
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GROUPS.map((g, i) => (
             <Reveal key={g.label} from="up" delay={i * 0.06}>
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-5 backdrop-blur-sm transition-colors hover:border-white/20 sm:p-6">
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-sm backdrop-blur-sm transition-colors hover:border-blue/30 sm:p-6">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     {g.label}
                   </span>
-                  <span className="font-mono text-xs text-brand">
+                  <span className="font-mono text-xs text-blue">
                     0{i + 1}
                   </span>
                 </div>
@@ -61,15 +61,15 @@ export function TechStack() {
                   {g.items.map((it) => (
                     <li
                       key={it}
-                      className="flex items-center gap-2.5 text-sm text-foreground/80 transition-colors group-hover:text-foreground"
+                      className="flex items-center gap-2.5 text-sm text-navy/80 transition-colors group-hover:text-navy"
                     >
-                      <span className="h-1 w-1 rounded-full bg-brand/60" />
+                      <span className="h-1 w-1 rounded-full bg-blue/60" />
                       {it}
                     </li>
                   ))}
                 </ul>
                 {/* corner glow */}
-                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
               </div>
             </Reveal>
           ))}

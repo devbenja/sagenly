@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -79,20 +80,22 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 mt-auto border-t border-white/10 bg-background/60 backdrop-blur-xl">
+    <footer className="relative z-10 mt-auto border-t border-navy/10 bg-white/60 backdrop-blur-xl">
       {/* big CTA strip */}
       <Reveal from="up" amount={0.2}>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-card to-background p-8 sm:p-12">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand/15 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-magenta/10 blur-3xl" />
+          <div className="relative overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-navy to-blue p-8 text-white shadow-lg sm:p-12">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky/30 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-emerald/20 blur-3xl" />
             <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-xl">
                 <h3 className="font-display text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
                   Got an ambitious idea?{" "}
-                  <span className="gradient-text">Let&rsquo;s scope it.</span>
+                  <span className="bg-gradient-to-r from-white to-sky bg-clip-text text-transparent">
+                    Let&rsquo;s scope it.
+                  </span>
                 </h3>
-                <p className="mt-3 text-pretty text-muted-foreground">
+                <p className="mt-3 text-pretty text-white/80">
                   One short call, no pitch deck. You leave with a clearer
                   picture of what to build first — whether or not you work with
                   us.
@@ -102,7 +105,7 @@ export function Footer() {
                 <Button
                   asChild
                   size="lg"
-                  className="h-12 rounded-full bg-brand px-7 text-brand-foreground hover:bg-brand/90 hover:shadow-[0_0_30px_oklch(0.82_0.19_145/50%)]"
+                  className="h-12 rounded-full bg-white px-7 text-navy hover:bg-ice hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
                 >
                   <Link href="#contact">
                     Start a project
@@ -113,7 +116,7 @@ export function Footer() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="h-12 rounded-full border-white/15 bg-white/5 px-7 hover:bg-white/10"
+                  className="h-12 rounded-full border-white/30 bg-white/10 px-7 text-white hover:bg-white/20"
                 >
                   <Link href="#work">See selected work</Link>
                 </Button>
@@ -125,24 +128,22 @@ export function Footer() {
 
       {/* main footer grid */}
       <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-        <div className="grid grid-cols-2 gap-8 border-t border-white/10 py-12 md:grid-cols-6">
+        <div className="grid grid-cols-2 gap-8 border-t border-navy/10 py-12 md:grid-cols-6">
           {/* brand + newsletter */}
           <div className="col-span-2 md:col-span-3">
             <Link href="#top" className="group flex items-center gap-2.5">
-              <span className="relative flex h-8 w-8 items-center justify-center">
-                <span className="absolute inset-0 rounded-lg bg-gradient-to-br from-brand to-amber opacity-90 transition-transform duration-500 group-hover:rotate-45" />
-                <span className="absolute inset-[3px] rounded-md bg-background" />
-                <span className="relative font-display text-sm font-bold text-brand">
-                  A
-                </span>
-              </span>
-              <span className="font-display text-base font-semibold tracking-tight">
-                AXIOM<span className="text-brand">.</span>
-                <span className="ml-1 text-muted-foreground">studio</span>
+              <span className="relative block h-9 w-auto overflow-hidden rounded-lg transition-transform duration-500 group-hover:scale-[1.03]">
+                <Image
+                  src="/Sage.png"
+                  alt="Sagenly software studio"
+                  width={132}
+                  height={36}
+                  className="h-9 w-auto object-contain"
+                />
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-pretty text-sm text-muted-foreground">
-              A senior engineering studio. We design, ship, and scale web
+              A senior software studio. We design, ship, and scale web
               platforms, AI products, and design systems — from first commit to
               global launch.
             </p>
@@ -158,11 +159,11 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="h-10 rounded-full border-white/10 bg-background/60"
+                  className="h-10 rounded-full border-navy/10 bg-white/80"
                 />
                 <Button
                   type="submit"
-                  className="h-10 shrink-0 rounded-full bg-foreground px-5 text-background hover:bg-brand hover:text-brand-foreground"
+                  className="h-10 shrink-0 rounded-full bg-navy px-5 text-white hover:bg-blue"
                 >
                   {subscribed ? "Subscribed" : "Join"}
                 </Button>
@@ -181,7 +182,7 @@ export function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-sm text-foreground/70 transition-colors hover:text-foreground"
+                      className="text-sm text-navy/70 transition-colors hover:text-navy"
                     >
                       {l.label}
                     </Link>
@@ -193,17 +194,17 @@ export function Footer() {
         </div>
 
         {/* bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-6 border-t border-white/10 py-6 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-6 border-t border-navy/10 py-6 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground sm:justify-start">
-            <span>© {new Date().getFullYear()} AXIOM Studio Ltd.</span>
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
+            <span>© {new Date().getFullYear()} Sagenly Software Studio Ltd.</span>
+            <span className="hidden h-3 w-px bg-navy/15 sm:block" />
             <span>Crafted with care · Remote-first</span>
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
+            <span className="hidden h-3 w-px bg-navy/15 sm:block" />
             <a
               href="#contact"
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-navy"
             >
-              hello@axiom.studio
+              hello@sagenly.com
             </a>
           </div>
 
@@ -214,7 +215,7 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-navy/10 text-muted-foreground transition-colors hover:border-blue/40 hover:text-blue"
                 >
                   <s.icon className="h-4 w-4" />
                 </a>
@@ -225,7 +226,7 @@ export function Footer() {
                 window.scrollTo({ top: 0, behavior: "smooth" })
               }
               aria-label="Back to top"
-              className="group flex h-9 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand"
+              className="group flex h-9 items-center gap-1.5 rounded-lg border border-navy/10 px-3 text-xs text-muted-foreground transition-colors hover:border-blue/40 hover:text-blue"
             >
               <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
               Top
@@ -242,8 +243,8 @@ export function Footer() {
           transition={{ duration: 1 }}
           className="pointer-events-none mt-6 select-none overflow-hidden"
         >
-          <div className="mask-fade-b bg-gradient-to-b from-foreground/[0.06] to-transparent bg-clip-text text-center font-display text-[18vw] font-bold leading-none tracking-tighter text-transparent sm:text-[14vw]">
-            AXIOM
+          <div className="mask-fade-b bg-gradient-to-b from-navy/[0.07] to-transparent bg-clip-text text-center font-display text-[18vw] font-bold leading-none tracking-tighter text-transparent sm:text-[14vw]">
+            Sagenly
           </div>
         </motion.div>
       </div>

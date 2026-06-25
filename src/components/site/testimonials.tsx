@@ -12,29 +12,29 @@ type Testimonial = {
   role: string;
   company: string;
   initials: string;
-  accent: "brand" | "amber" | "magenta";
+  accent: "blue" | "sky" | "emerald";
   metric: string;
 };
 
 const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "AXIOM replaced a 12-person agency and shipped faster. They wrote the spec, the design system, and the platform — and they were the ones on the call every Friday. It's the most senior team I've worked with.",
+      "Sagenly replaced a 12-person agency and shipped faster. They wrote the spec, the design system, and the platform — and they were the ones on the call every Friday. It's the most senior team I've worked with.",
     name: "Elena Park",
     role: "VP Engineering",
     company: "Northwind Capital",
     initials: "EP",
-    accent: "brand",
+    accent: "blue",
     metric: "Shipped in 9 weeks",
   },
   {
     quote:
-      "We'd been burned by AI prototypes that hallucinated in production. AXIOM built the eval harness first, then the product. Accuracy went from 61% to 94% in a quarter. They think like scientists.",
+      "We'd been burned by AI prototypes that hallucinated in production. Sagenly built the eval harness first, then the product. Accuracy went from 61% to 94% in a quarter. They think like scientists.",
     name: "Marcus Hsu",
     role: "CTO",
     company: "Mosaic AI",
     initials: "MH",
-    accent: "amber",
+    accent: "sky",
     metric: "94% grounded accuracy",
   },
   {
@@ -44,7 +44,7 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Chief Product Officer",
     company: "Lumen Health",
     initials: "AR",
-    accent: "magenta",
+    accent: "emerald",
     metric: "0 P1s in 8 months",
   },
   {
@@ -54,21 +54,21 @@ const TESTIMONIALS: Testimonial[] = [
     role: "Head of Software",
     company: "Vertex Robotics",
     initials: "FB",
-    accent: "amber",
+    accent: "sky",
     metric: "11 weeks to launch",
   },
 ];
 
 const ACCENT_TEXT = {
-  brand: "text-brand",
-  amber: "text-amber",
-  magenta: "text-magenta",
+  blue: "text-blue",
+  sky: "text-sky",
+  emerald: "text-emerald",
 } as const;
 
 const ACCENT_BG = {
-  brand: "from-brand/15",
-  amber: "from-amber/15",
-  magenta: "from-magenta/15",
+  blue: "from-blue/12",
+  sky: "from-sky/12",
+  emerald: "from-emerald/12",
 } as const;
 
 export function Testimonials() {
@@ -114,7 +114,7 @@ export function Testimonials() {
           {TESTIMONIALS.map((t, i) => (
             <article
               key={t.name}
-              className="relative w-[88vw] max-w-md shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-card/50 p-6 backdrop-blur-sm sm:w-[28rem] sm:p-8"
+              className="relative w-[88vw] max-w-md shrink-0 overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-6 shadow-sm backdrop-blur-sm sm:w-[28rem] sm:p-8"
             >
               <div
                 className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${ACCENT_BG[t.accent]} to-transparent`}
@@ -126,37 +126,39 @@ export function Testimonials() {
                     {Array.from({ length: 5 }).map((_, j) => (
                       <Star
                         key={j}
-                        className="h-3.5 w-3.5 fill-amber text-amber"
+                        className="h-3.5 w-3.5 fill-emerald text-emerald"
                       />
                     ))}
                   </div>
                 </div>
-                <p className="mt-5 text-pretty text-base leading-relaxed text-foreground/90 sm:text-lg">
+                <p className="mt-5 text-pretty text-base leading-relaxed text-navy/90 sm:text-lg">
                   &ldquo;{t.quote}&rdquo;
                 </p>
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+                <div className="mt-6 flex items-center justify-between border-t border-navy/10 pt-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-background font-display text-sm font-semibold">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/10 bg-ice font-display text-sm font-semibold">
                       <span className={ACCENT_TEXT[t.accent]}>
                         {t.initials}
                       </span>
                     </div>
                     <div>
-                      <div className="text-sm font-semibold">{t.name}</div>
+                      <div className="text-sm font-semibold text-navy">
+                        {t.name}
+                      </div>
                       <div className="text-xs text-muted-foreground">
                         {t.role} · {t.company}
                       </div>
                     </div>
                   </div>
                   <span
-                    className={`hidden rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium ${ACCENT_TEXT[t.accent]} sm:inline`}
+                    className={`hidden rounded-full border border-navy/10 bg-ice/60 px-2.5 py-1 text-[10px] font-medium ${ACCENT_TEXT[t.accent]} sm:inline`}
                   >
                     {t.metric}
                   </span>
                 </div>
               </div>
               {/* index watermark */}
-              <span className="pointer-events-none absolute -right-2 -top-4 font-display text-7xl font-bold text-white/[0.03]">
+              <span className="pointer-events-none absolute -right-2 -top-4 font-display text-7xl font-bold text-navy/[0.05]">
                 {String(i + 1).padStart(2, "0")}
               </span>
             </article>

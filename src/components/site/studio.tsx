@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./reveal";
 import { SectionHeading } from "./section-heading";
@@ -11,7 +10,7 @@ type Member = {
   role: string;
   initials: string;
   focus: string;
-  accent: "brand" | "amber" | "magenta";
+  accent: "blue" | "sky" | "emerald";
   bio: string;
 };
 
@@ -21,15 +20,15 @@ const TEAM: Member[] = [
     role: "Founding Partner · Engineering",
     initials: "MV",
     focus: "Distributed systems",
-    accent: "brand",
-    bio: "Ex-staff engineer. Led platform rebuilds at two unicorns before AXIOM.",
+    accent: "blue",
+    bio: "Ex-staff engineer. Led platform rebuilds at two unicorns before Sagenly.",
   },
   {
     name: "Idris Bello",
     role: "Partner · Design",
     initials: "IB",
     focus: "Design systems",
-    accent: "amber",
+    accent: "sky",
     bio: "Built design systems used by 400+ product teams. Previously at a top-5 agency.",
   },
   {
@@ -37,7 +36,7 @@ const TEAM: Member[] = [
     role: "Head of AI",
     initials: "SO",
     focus: "LLM + RAG",
-    accent: "magenta",
+    accent: "emerald",
     bio: "Ships grounded copilots with evals. Published in NeurIPS workshops.",
   },
   {
@@ -45,7 +44,7 @@ const TEAM: Member[] = [
     role: "Principal Engineer",
     initials: "TR",
     focus: "Edge & realtime",
-    accent: "brand",
+    accent: "blue",
     bio: "Lives at the edge. Keeps p99 under 100ms no matter the traffic.",
   },
   {
@@ -53,7 +52,7 @@ const TEAM: Member[] = [
     role: "Design Director",
     initials: "PN",
     focus: "Product & motion",
-    accent: "amber",
+    accent: "sky",
     bio: "Turns ambiguous briefs into shipping prototypes in days, not months.",
   },
   {
@@ -61,34 +60,36 @@ const TEAM: Member[] = [
     role: "Staff Engineer",
     initials: "KW",
     focus: "Data & infra",
-    accent: "magenta",
+    accent: "emerald",
     bio: "Pipelines that don't break at 3am. Obsessed with observability.",
   },
 ];
 
 const ACCENT = {
-  brand: {
-    ring: "group-hover:border-brand/50",
-    glow: "from-brand/25 to-transparent",
-    text: "text-brand",
-    chip: "bg-brand/10 text-brand",
+  blue: {
+    ring: "group-hover:border-blue/40",
+    glow: "from-blue/15 to-transparent",
+    text: "text-blue",
+    chip: "bg-blue/10 text-blue",
+    dot: "bg-blue",
   },
-  amber: {
-    ring: "group-hover:border-amber/50",
-    glow: "from-amber/25 to-transparent",
-    text: "text-amber",
-    chip: "bg-amber/10 text-amber",
+  sky: {
+    ring: "group-hover:border-sky/40",
+    glow: "from-sky/15 to-transparent",
+    text: "text-sky",
+    chip: "bg-sky/10 text-sky",
+    dot: "bg-sky",
   },
-  magenta: {
-    ring: "group-hover:border-magenta/50",
-    glow: "from-magenta/25 to-transparent",
-    text: "text-magenta",
-    chip: "bg-magenta/10 text-magenta",
+  emerald: {
+    ring: "group-hover:border-emerald/40",
+    glow: "from-emerald/15 to-transparent",
+    text: "text-emerald",
+    chip: "bg-emerald/10 text-emerald",
+    dot: "bg-emerald",
   },
 } as const;
 
 export function Studio() {
-  const reduce = useReducedMotion();
   return (
     <section
       id="team"
@@ -107,20 +108,20 @@ export function Studio() {
                   <span className="gradient-text">no hand-offs.</span>
                 </>
               }
-              description="AXIOM is a deliberately small studio of senior engineers and designers. The person who scopes your project is the person who writes the code. No layers, no juniors learning on your dime."
+              description="Sagenly is a deliberately small studio of senior engineers and designers. The person who scopes your project is the person who writes the code. No layers, no juniors learning on your dime."
             />
             <Reveal from="up" delay={0.15}>
               <div className="mt-8 grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/10 bg-card/40 p-4">
-                  <div className="font-display text-2xl font-semibold text-brand">
+                <div className="rounded-xl border border-navy/10 bg-white/70 p-4 shadow-sm">
+                  <div className="font-display text-2xl font-semibold text-blue">
                     100%
                   </div>
                   <div className="mt-1 text-xs text-muted-foreground">
                     Senior ownership of every ticket
                   </div>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-card/40 p-4">
-                  <div className="font-display text-2xl font-semibold text-amber">
+                <div className="rounded-xl border border-navy/10 bg-white/70 p-4 shadow-sm">
+                  <div className="font-display text-2xl font-semibold text-emerald">
                     &lt; 2 wks
                   </div>
                   <div className="mt-1 text-xs text-muted-foreground">
@@ -132,7 +133,7 @@ export function Studio() {
             <Reveal from="up" delay={0.2}>
               <a
                 href="#contact"
-                className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
+                className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-blue underline-offset-4 hover:underline"
               >
                 Meet the team on a call
                 <ArrowUpRight className="h-4 w-4" />
@@ -147,7 +148,7 @@ export function Studio() {
               return (
                 <StaggerItem
                   key={m.name}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-card/40 p-5 backdrop-blur-sm transition-colors duration-500 sm:p-6"
+                  className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-sm backdrop-blur-sm transition-colors duration-500 sm:p-6"
                 >
                   <div
                     className={cn(
@@ -158,30 +159,26 @@ export function Studio() {
                   <div className="relative flex items-start gap-4">
                     {/* Avatar */}
                     <div className="relative shrink-0">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/15 bg-background font-display text-lg font-semibold">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-navy/10 bg-ice font-display text-lg font-semibold">
                         <span className={a.text}>{m.initials}</span>
                       </div>
                       <span
                         className={cn(
-                          "absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-background",
-                          m.accent === "brand"
-                            ? "bg-brand"
-                            : m.accent === "amber"
-                            ? "bg-amber"
-                            : "bg-magenta"
+                          "absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white",
+                          a.dot
                         )}
                       />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-display text-base font-semibold tracking-tight">
+                        <h3 className="font-display text-base font-semibold tracking-tight text-navy">
                           {m.name}
                         </h3>
                         <div className="flex gap-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           {[Twitter, Linkedin, Github].map((Icon, i) => (
                             <span
                               key={i}
-                              className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+                              className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:text-navy"
                             >
                               <Icon className="h-3.5 w-3.5" />
                             </span>

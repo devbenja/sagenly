@@ -17,7 +17,7 @@ const ITEMS = [
 
 export function Marquee() {
   return (
-    <section className="relative z-10 border-y border-white/5 bg-white/[0.02] py-10">
+    <section className="relative z-10 border-y border-navy/8 bg-white/40 py-10">
       <Reveal from="up" amount={0.4}>
         <p className="mb-6 text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">
           Trusted by teams shipping at scale
@@ -28,7 +28,7 @@ export function Marquee() {
           {ITEMS.concat(ITEMS).map((name, i) => (
             <span
               key={`${name}-${i}`}
-              className="whitespace-nowrap font-display text-xl font-medium text-foreground/40 transition-colors hover:text-foreground/80"
+              className="whitespace-nowrap font-display text-xl font-medium text-navy/40 transition-colors hover:text-navy/80"
             >
               {name}
             </span>
@@ -41,7 +41,7 @@ export function Marquee() {
           {ITEMS.concat(ITEMS).map((name, i) => (
             <span
               key={`${name}-dup-${i}`}
-              className="whitespace-nowrap font-display text-xl font-medium text-foreground/40"
+              className="whitespace-nowrap font-display text-xl font-medium text-navy/40"
             >
               {name}
             </span>

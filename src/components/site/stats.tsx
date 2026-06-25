@@ -66,17 +66,17 @@ export function Stats() {
           variants={reduce ? undefined : container}
           initial={reduce ? false : "hidden"}
           animate={inView ? "visible" : "hidden"}
-          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:grid-cols-3"
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-navy/10 bg-navy/5 shadow-sm sm:grid-cols-3"
         >
           {STATS.map((s) => (
             <motion.div
               key={s.label}
               variants={reduce ? undefined : item}
-              className="relative bg-background/60 p-6 backdrop-blur-sm sm:p-8"
+              className="relative bg-white/80 p-6 backdrop-blur-sm sm:p-8"
             >
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.02] to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ice/50 to-transparent" />
               <div className="relative">
-                <div className="font-display text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+                <div className="font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl md:text-5xl">
                   <Counter
                     value={s.value}
                     prefix={s.prefix}

@@ -21,7 +21,7 @@ type CaseStudy = {
   image: string;
   metric: { value: string; label: string };
   stack: string[];
-  accent: "brand" | "amber" | "magenta";
+  accent: "blue" | "sky" | "emerald";
 };
 
 const CASES: CaseStudy[] = [
@@ -35,7 +35,7 @@ const CASES: CaseStudy[] = [
     image: "/work/work-1.jpg",
     metric: { value: "−68%", label: "load time" },
     stack: ["Next.js", "WebSockets", "Postgres", "AWS"],
-    accent: "brand",
+    accent: "blue",
   },
   {
     slug: "mosaic",
@@ -47,7 +47,7 @@ const CASES: CaseStudy[] = [
     image: "/work/work-2.jpg",
     metric: { value: "4M+", label: "docs indexed" },
     stack: ["LLM", "RAG", "pgvector", "Evals"],
-    accent: "amber",
+    accent: "sky",
   },
   {
     slug: "lumen",
@@ -59,7 +59,7 @@ const CASES: CaseStudy[] = [
     image: "/work/work-3.jpg",
     metric: { value: "200k", label: "patients" },
     stack: ["React Native", "Expo", "LLM", "HIPAA"],
-    accent: "magenta",
+    accent: "emerald",
   },
   {
     slug: "vertex",
@@ -71,14 +71,14 @@ const CASES: CaseStudy[] = [
     image: "/work/work-4.jpg",
     metric: { value: "11 wks", label: "to launch" },
     stack: ["Edge", "WebRTC", "K8s", "Grafana"],
-    accent: "amber",
+    accent: "sky",
   },
 ];
 
 const ACCENT_TEXT = {
-  brand: "text-brand",
-  amber: "text-amber",
-  magenta: "text-magenta",
+  blue: "text-blue",
+  sky: "text-sky",
+  emerald: "text-emerald",
 } as const;
 
 export function Work() {
@@ -103,7 +103,7 @@ export function Work() {
           <Reveal from="right" delay={0.1}>
             <a
               href="#contact"
-              className="hidden whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:bg-white/10 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full border border-navy/15 bg-white/60 px-5 py-2.5 text-sm font-medium text-navy backdrop-blur transition-colors hover:bg-white sm:inline-flex"
             >
               Start your case study
             </a>
@@ -140,11 +140,11 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
       {/* Image */}
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-white/10",
+          "relative overflow-hidden rounded-2xl border border-navy/10 shadow-sm",
           !isLeft && "lg:order-2"
         )}
       >
-        <div className="aspect-[16/10] w-full overflow-hidden bg-card">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-ice">
           <motion.img
             src={study.image}
             alt={`${study.client} — ${study.title}`}
@@ -154,12 +154,12 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
           />
         </div>
         {/* gradient veil */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
         {/* metric chip */}
-        <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl border border-white/15 bg-background/70 px-3 py-2 backdrop-blur-md">
+        <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl border border-white/40 bg-white/80 px-3 py-2 backdrop-blur-md">
           <TrendingUp className={cn("h-4 w-4", ACCENT_TEXT[study.accent])} />
           <div className="leading-none">
-            <div className="font-display text-lg font-semibold">
+            <div className="font-display text-lg font-semibold text-navy">
               {study.metric.value}
             </div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -168,7 +168,7 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
           </div>
         </div>
         {/* category chip */}
-        <div className="absolute right-4 top-4 rounded-full border border-white/15 bg-background/70 px-3 py-1 text-[11px] font-medium text-foreground/80 backdrop-blur-md">
+        <div className="absolute right-4 top-4 rounded-full border border-white/40 bg-white/80 px-3 py-1 text-[11px] font-medium text-navy backdrop-blur-md">
           {study.category}
         </div>
       </div>
@@ -180,12 +180,12 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
             <span className={cn("font-mono text-xs", ACCENT_TEXT[study.accent])}>
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="h-px w-8 bg-gradient-to-r from-white/30 to-transparent" />
-            <span className="text-sm font-medium text-foreground/80">
+            <span className="h-px w-8 bg-gradient-to-r from-navy/30 to-transparent" />
+            <span className="text-sm font-medium text-navy/80">
               {study.client}
             </span>
           </div>
-          <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">
+          <h3 className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-balance text-navy sm:text-3xl">
             {study.title}
           </h3>
           <p className="mt-3 max-w-xl text-pretty text-muted-foreground">
@@ -195,7 +195,7 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
             {study.stack.map((s) => (
               <li
                 key={s}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-foreground/70"
+                className="rounded-full border border-navy/10 bg-ice/60 px-2.5 py-1 text-[11px] font-medium text-navy/70"
               >
                 {s}
               </li>
@@ -203,7 +203,7 @@ function CaseRow({ study, index }: { study: CaseStudy; index: number }) {
           </ul>
           <a
             href="#contact"
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand hover:underline"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-navy underline-offset-4 transition-colors hover:text-blue hover:underline"
           >
             Read the case study
             <ArrowUpRight className="h-4 w-4" />

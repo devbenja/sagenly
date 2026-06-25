@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -39,46 +40,45 @@ export function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-50"
     >
+      {/* Full-width bar */}
       <nav
         className={cn(
-          "flex w-full max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-5",
+          "flex w-full items-center justify-between px-4 py-3 transition-all duration-500 sm:px-6 lg:px-10",
           scrolled
-            ? "glass-strong shadow-[0_10px_40px_-12px_oklch(0_0_0/0.6)]"
-            : "border border-transparent bg-transparent"
+            ? "glass-strong shadow-[0_8px_30px_-12px_rgba(4,44,83,0.18)] border-b border-navy/10"
+            : "border-b border-transparent bg-transparent"
         )}
       >
-        {/* Logo */}
+        {/* Logo — full brand image on its navy chip */}
         <Link
           href="#top"
           className="group flex items-center gap-2.5"
-          aria-label="AXIOM Studio home"
+          aria-label="Sagenly home"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center">
-            <span className="absolute inset-0 rounded-lg bg-gradient-to-br from-brand to-amber opacity-90 transition-transform duration-500 group-hover:rotate-45" />
-            <span className="absolute inset-[3px] rounded-md bg-background" />
-            <span className="relative font-display text-sm font-bold text-brand">
-              A
-            </span>
-          </span>
-          <span className="font-display text-base font-semibold tracking-tight">
-            AXIOM
-            <span className="text-brand">.</span>
-            <span className="ml-1 text-muted-foreground">studio</span>
+          <span className="relative block h-9 w-auto overflow-hidden rounded-lg transition-transform duration-500 group-hover:scale-[1.03]">
+            <Image
+              src="/Sage.png"
+              alt="Sagenly software studio"
+              width={132}
+              height={36}
+              priority
+              className="h-9 w-auto object-contain"
+            />
           </span>
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Desktop links — centered cluster */}
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="relative rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="relative rounded-lg px-3.5 py-2 text-sm font-medium text-navy/70 transition-colors hover:text-navy"
               >
                 <span className="relative z-10">{l.label}</span>
-                <span className="absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-brand to-amber transition-transform duration-300 hover:scale-x-100" />
+                <span className="absolute inset-x-3.5 bottom-1 h-px origin-left scale-x-0 bg-gradient-to-r from-blue to-sky transition-transform duration-300 hover:scale-x-100" />
               </Link>
             </li>
           ))}
@@ -89,7 +89,7 @@ export function Navbar() {
           <Button
             asChild
             size="sm"
-            className="hidden rounded-full bg-foreground text-background hover:bg-brand hover:text-brand-foreground sm:inline-flex"
+            className="hidden rounded-full bg-blue px-5 text-white hover:bg-navy lg:inline-flex"
           >
             <Link href="#contact">
               Start a project
@@ -98,7 +98,7 @@ export function Navbar() {
           </Button>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy lg:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -114,10 +114,10 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-0 z-40 md:hidden"
+            className="fixed inset-0 top-0 z-40 lg:hidden"
           >
             <div
-              className="absolute inset-0 bg-background/80 backdrop-blur-xl"
+              className="absolute inset-0 bg-navy/30 backdrop-blur-xl"
               onClick={() => setOpen(false)}
             />
             <motion.div
@@ -138,17 +138,17 @@ export function Navbar() {
                     <Link
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-4 py-3 text-base text-foreground/90 transition-colors hover:bg-white/5"
+                      className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-navy transition-colors hover:bg-ice"
                     >
                       {l.label}
-                      <ArrowUpRight className="h-4 w-4 text-brand" />
+                      <ArrowUpRight className="h-4 w-4 text-blue" />
                     </Link>
                   </motion.li>
                 ))}
               </ul>
               <Button
                 asChild
-                className="mt-3 w-full rounded-xl bg-brand text-brand-foreground hover:bg-brand/90"
+                className="mt-3 w-full rounded-xl bg-blue text-white hover:bg-navy"
                 onClick={() => setOpen(false)}
               >
                 <Link href="#contact">Start a project</Link>
