@@ -121,6 +121,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
+  body {
+    /* `clip` (not `hidden`) prevents horizontal scroll on mobile without
+       creating a scroll container that would interfere with sticky elements
+       or capture touch gestures. Applied to BOTH html and body so overflow
+       is clipped at the viewport in every browser. */
+    overflow-x: clip;
+  }
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -128,7 +136,6 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "ss01", "cv01", "cv11";
-    overflow-x: hidden;
   }
   ::selection {
     background: rgba(55, 138, 221, 0.22);

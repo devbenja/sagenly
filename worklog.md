@@ -147,3 +147,28 @@ Verification (Agent Browser, desktop 1440x900):
 
 Stage Summary:
 - Title scroll-animations are now slow and clearly visible, starting the moment a title enters the viewport (not just at the navbar), and they play on both scroll-down (enter right / exit left) and scroll-up (enter left / exit right). Titles stay opaque while sliding and settle to a 30% resting band in the middle so readability is preserved.
+
+---
+Task ID: R4 (logo text + mobile overflow fix)
+Agent: Z.ai Code (main)
+Task: Remove the logo image and use just the "Sagenly" text wordmark instead. Also fix a mobile responsiveness issue: the page had more margin on the right than on the left.
+
+Work Log:
+- Replaced the logo IMAGE with a text wordmark in both navbar.tsx and footer.tsx: "Sagenly" in the display font, navy, followed by an emerald "." dot — echoing the original logo's green dot over the "i". Removed the next/image import and the <Image> usage in both files. Navbar wordmark uses text-xl; footer uses text-2xl.
+
+- Diagnosed the mobile asymmetry: on a 390px viewport, document.documentElement.scrollWidth was 458 (68px of genuinely scrollable horizontal space — window.scrollMaxX / canScrollRight = 68). That phantom 68px on the right created the asymmetric "more margin on the right" symptom. Root cause: overflow-x: hidden was set on body only, and the body→viewport overflow propagation wasn't fully clipping decorative elements (ParallaxBackground children with inset-[-8%], off-screen shapes, hero floating chips, and the wide marquee/testimonials tracks) whose layout boxes extended past the viewport.
+
+- Fix applied in src/app/globals.css: changed `body { overflow-x: hidden }` to `html, body { overflow-x: clip }`. Rationale: `clip` (unlike `hidden`) does NOT create a scroll container, so it won't interfere with `position: sticky` descendants or capture touch-scroll gestures, and it clips horizontal overflow at the viewport root in every browser. Applied to BOTH html and body for bulletproof coverage.
+- Briefly added overflow-x-clip to the root page wrapper div as a belt-and-suspenders, then REVERTED it after confirming html+body clip alone fully fixes the overflow (scrollWidth 390) — the wrapper-level clip was redundant and risked breaking the sticky columns in studio/contact sections. Kept the root wrapper as `relative flex min-h-screen flex-col` only.
+
+Verification (Agent Browser):
+- Mobile (390x844): scrollWidth=390=innerWidth, diff=0, canScrollRight=0. Attempted window.scrollBy(50,0) → scrollX stayed 0 (no horizontal scroll possible). All main sections + footer right edge = 390. VLM confirmed "equal left and right margins, no extra empty space on the right."
+- Navbar wordmark: "Sagenly." present as text, navy color (rgb(4,44,83)) with emerald dot; 0 <img> elements remaining in the header. VLM confirmed "top-left navbar shows the text wordmark 'Sagenly.' (not a logo image)" on both mobile and desktop.
+- Footer wordmark: "Sagenly." text at text-2xl.
+- Sticky still works: after scrolling within #team, the heading column settled at top ~144px (= top-28 112px + eyebrow row), confirming lg:sticky engages correctly with the new overflow-x: clip.
+- Desktop (1440x900): scrollWidth=1440=innerWidth, diff=0 (no overflow).
+- `bun run lint` passes with zero errors; dev log clean.
+
+Stage Summary:
+- Logo image removed; "Sagenly." text wordmark (navy + emerald dot) now used in navbar and footer.
+- Mobile horizontal overflow eliminated via `html, body { overflow-x: clip }` — scrollWidth now equals innerWidth exactly on mobile (390) and desktop (1440), so left/right margins are symmetric. Sticky columns preserved.

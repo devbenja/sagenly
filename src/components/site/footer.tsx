@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -131,15 +130,10 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 border-t border-navy/10 py-12 md:grid-cols-6">
           {/* brand + newsletter */}
           <div className="col-span-2 md:col-span-3">
-            <Link href="#top" className="group flex items-center gap-2.5">
-              <span className="relative block h-9 w-auto overflow-hidden rounded-lg transition-transform duration-500 group-hover:scale-[1.03]">
-                <Image
-                  src="/Sage.png"
-                  alt="Sagenly software studio"
-                  width={132}
-                  height={36}
-                  className="h-9 w-auto object-contain"
-                />
+            <Link href="#top" className="group flex items-center">
+              <span className="font-display text-2xl font-semibold tracking-tight text-navy transition-colors group-hover:text-blue">
+                Sagenly
+                <span className="text-emerald">.</span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-pretty text-sm text-muted-foreground">

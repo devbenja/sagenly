@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -51,21 +50,15 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent"
         )}
       >
-        {/* Logo — full brand image on its navy chip */}
+        {/* Wordmark — "Sagenly" text with an emerald dot echoing the logo */}
         <Link
           href="#top"
-          className="group flex items-center gap-2.5"
+          className="group flex items-center"
           aria-label="Sagenly home"
         >
-          <span className="relative block h-9 w-auto overflow-hidden rounded-lg transition-transform duration-500 group-hover:scale-[1.03]">
-            <Image
-              src="/Sage.png"
-              alt="Sagenly software studio"
-              width={132}
-              height={36}
-              priority
-              className="h-9 w-auto object-contain"
-            />
+          <span className="font-display text-xl font-semibold tracking-tight text-navy transition-colors group-hover:text-blue">
+            Sagenly
+            <span className="text-emerald">.</span>
           </span>
         </Link>
 
