@@ -3,19 +3,10 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowDown, Sparkles, Star } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollTitle } from "./scroll-title";
 import { cn } from "@/lib/utils";
-
-const FLOAT_CHIPS = [
-  { label: "Next.js", x: "-32%", y: "-18%", delay: 0 },
-  { label: "TypeScript", x: "30%", y: "-22%", delay: 0.4 },
-  { label: "Prisma", x: "38%", y: "12%", delay: 0.8 },
-  { label: "AI / LLM", x: "-36%", y: "16%", delay: 1.2 },
-  { label: "Edge", x: "8%", y: "-30%", delay: 1.6 },
-  { label: "Design Sys.", x: "-10%", y: "30%", delay: 2.0 },
-];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -36,34 +27,6 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pt-28 pb-24 sm:px-6"
     >
-      {/* Floating tech chips */}
-      {!reduce &&
-        FLOAT_CHIPS.map((c) => (
-          <motion.div
-            key={c.label}
-            aria-hidden
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6 + c.delay * 0.15, duration: 0.6 }}
-            style={{ left: c.x, top: c.y }}
-            className="pointer-events-none absolute z-10"
-          >
-            <motion.span
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 5 + c.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: c.delay,
-              }}
-              className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-navy/80 shadow-sm"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-blue" />
-              {c.label}
-            </motion.span>
-          </motion.div>
-        ))}
-
       {/* Main content */}
       <motion.div
         style={{ y: reduce ? 0 : yContent, opacity: reduce ? 1 : opacity, scale: reduce ? 1 : scale }}
@@ -76,11 +39,7 @@ export function Hero() {
           className="glass mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-navy/80 shadow-sm"
         >
           <Sparkles className="h-3.5 w-3.5 text-blue" />
-          Software studio · est. 2017
-          <span className="mx-1 h-3 w-px bg-navy/15" />
-          <span className="inline-flex items-center gap-1 text-emerald">
-            <Star className="h-3 w-3 fill-emerald" /> 4.9 / 5
-          </span>
+          Software studio
         </motion.div>
 
         <ScrollTitle
