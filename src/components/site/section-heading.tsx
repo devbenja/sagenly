@@ -42,7 +42,6 @@ export function SectionHeading({
       {/* Title slides in/out horizontally based on scroll direction */}
       <ScrollTitle
         as="h2"
-        align={align}
         className={cn(
           "max-w-3xl font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance text-navy sm:text-4xl md:text-5xl",
           align === "center" && "mx-auto"

@@ -1,14 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Loader2,
   Mail,
   MapPin,
   Clock,
@@ -29,17 +25,6 @@ import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { useToast } from "@/hooks/use-toast";
 
-const schema = z.object({
-  name: z.string().min(2, "Tell us your name"),
-  email: z.string().email("A valid email, please"),
-  company: z.string().optional(),
-  projectType: z.string().min(1, "Pick one"),
-  budget: z.string().min(1, "Pick one"),
-  message: z.string().min(20, "A few more sentences help us prepare"),
-});
-
-type FormValues = z.infer<typeof schema>;
-
 const PROJECT_TYPES = [
   "Web platform",
   "AI / LLM product",
@@ -57,54 +42,47 @@ const BUDGETS = [
   "$400k+",
 ];
 
+const RECIPIENT = "lead@sagenly.com";
+const SUBJECT = "New project brief — Sagenly";
+
 export function Contact() {
-  const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [projectType, setProjectType] = useState("");
+  const [budget, setBudget] = useState("");
   const { toast } = useToast();
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    reset,
-    formState: { errors },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: "",
-      projectType: "",
-      budget: "",
-      message: "",
-    },
-  });
-
-  const onSubmit = async (values: FormValues) => {
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setDone(true);
-      toast({
-        title: "Brief received",
-        description: "We'll reply within one business day.",
-      });
-      reset();
-    } catch {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again or email hello@sagenly.com.",
-        variant: "destructive",
-      });
-    } finally {
-      setSubmitting(false);
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (!e.currentTarget.checkValidity()) {
+      e.preventDefault();
+      e.currentTarget.reportValidity();
+      return;
     }
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const body = [
+      `Name: ${data.get("name") ?? ""}`,
+      `Email: ${data.get("email") ?? ""}`,
+      `Company: ${data.get("company") ?? ""}`,
+      `Project type: ${data.get("projectType") ?? ""}`,
+      `Budget: ${data.get("budget") ?? ""}`,
+      "",
+      "Message:",
+      `${data.get("message") ?? ""}`,
+    ].join("\n");
+
+    window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(
+      SUBJECT
+    )}&body=${encodeURIComponent(body)}`;
+
+    setDone(true);
+    toast({
+      title: "Opening your email client…",
+      description: "Send the pre-filled draft and we'll get back within a business day.",
+    });
+    form.reset();
+    setProjectType("");
+    setBudget("");
   };
 
   return (
@@ -133,8 +111,8 @@ export function Contact() {
                 <MetaRow
                   icon={Mail}
                   label="Email"
-                  value="hello@sagenly.com"
-                  href="mailto:hello@sagenly.com"
+                  value="lead@sagenly.com"
+                  href={`mailto:${RECIPIENT}`}
                 />
                 <MetaRow
                   icon={Clock}
@@ -168,7 +146,7 @@ export function Contact() {
                   variant="outline"
                   className="mt-4 w-full rounded-full border-navy/15 bg-white/60 hover:bg-white"
                 >
-                  <a href="#contact">
+                  <a href={`mailto:${RECIPIENT}?subject=${encodeURIComponent("Scoping call request")}`}>
                     Book a scoping call
                     <ArrowUpRight className="ml-1.5 h-4 w-4" />
                   </a>
@@ -196,11 +174,10 @@ export function Contact() {
                       <CheckCircle2 className="h-8 w-8 text-blue" />
                     </div>
                     <h3 className="mt-6 font-display text-2xl font-semibold text-navy">
-                      Brief received.
+                      Draft opened.
                     </h3>
                     <p className="mt-2 max-w-sm text-pretty text-muted-foreground">
-                      Thanks — we&rsquo;ve got it. A partner will read your brief
-                      and reply within one business day.
+                      Hit send in your email client and we&rsquo;ll get back within one business day.
                     </p>
                     <Button
                       variant="outline"
@@ -216,51 +193,45 @@ export function Contact() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit(onSubmit)}
+                    onSubmit={handleSubmit}
                     className="relative flex flex-col gap-5"
                     noValidate
                   >
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <Field label="Your name" error={errors.name?.message}>
+                      <Field label="Your name">
                         <Input
-                          {...register("name")}
+                          name="name"
+                          required
+                          minLength={2}
                           placeholder="Jordan Lee"
                           className="h-11 rounded-xl border-navy/10 bg-white/80"
                         />
                       </Field>
-                      <Field label="Email" error={errors.email?.message}>
+                      <Field label="Email">
                         <Input
-                          {...register("email")}
+                          name="email"
                           type="email"
+                          required
                           placeholder="jordan@company.com"
                           className="h-11 rounded-xl border-navy/10 bg-white/80"
                         />
                       </Field>
                     </div>
 
-                    <Field
-                      label="Company (optional)"
-                      error={errors.company?.message}
-                    >
+                    <Field label="Company (optional)">
                       <Input
-                        {...register("company")}
+                        name="company"
                         placeholder="Acme Inc."
                         className="h-11 rounded-xl border-navy/10 bg-white/80"
                       />
                     </Field>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <Field
-                        label="Project type"
-                        error={errors.projectType?.message}
-                      >
+                      <Field label="Project type">
+                        <input type="hidden" name="projectType" value={projectType} required />
                         <Select
-                          value={watch("projectType")}
-                          onValueChange={(v) =>
-                            setValue("projectType", v, {
-                              shouldValidate: true,
-                            })
-                          }
+                          value={projectType}
+                          onValueChange={setProjectType}
                         >
                           <SelectTrigger className="h-11 rounded-xl border-navy/10 bg-white/80">
                             <SelectValue placeholder="Choose one" />
@@ -274,14 +245,11 @@ export function Contact() {
                           </SelectContent>
                         </Select>
                       </Field>
-                      <Field label="Budget" error={errors.budget?.message}>
+                      <Field label="Budget">
+                        <input type="hidden" name="budget" value={budget} required />
                         <Select
-                          value={watch("budget")}
-                          onValueChange={(v) =>
-                            setValue("budget", v, {
-                              shouldValidate: true,
-                            })
-                          }
+                          value={budget}
+                          onValueChange={setBudget}
                         >
                           <SelectTrigger className="h-11 rounded-xl border-navy/10 bg-white/80">
                             <SelectValue placeholder="Choose one" />
@@ -297,12 +265,11 @@ export function Contact() {
                       </Field>
                     </div>
 
-                    <Field
-                      label="What are you building?"
-                      error={errors.message?.message}
-                    >
+                    <Field label="What are you building?">
                       <Textarea
-                        {...register("message")}
+                        name="message"
+                        required
+                        minLength={20}
                         rows={5}
                         placeholder="A few sentences on the problem, who it's for, and any timeline or constraints. Links welcome."
                         className="rounded-xl border-navy/10 bg-white/80"
@@ -316,20 +283,10 @@ export function Contact() {
                       </p>
                       <Button
                         type="submit"
-                        disabled={submitting}
                         className="h-11 w-full rounded-full bg-blue px-7 text-white hover:bg-navy hover:shadow-[0_0_30px_rgba(24,95,165,0.35)] sm:w-auto"
                       >
-                        {submitting ? (
-                          <>
-                            <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
-                            Sending…
-                          </>
-                        ) : (
-                          <>
-                            Send brief
-                            <ArrowUpRight className="ml-1.5 h-4 w-4" />
-                          </>
-                        )}
+                        Send brief
+                        <ArrowUpRight className="ml-1.5 h-4 w-4" />
                       </Button>
                     </div>
                   </motion.form>
@@ -345,11 +302,9 @@ export function Contact() {
 
 function Field({
   label,
-  error,
   children,
 }: {
   label: string;
-  error?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -358,9 +313,6 @@ function Field({
         {label}
       </Label>
       {children}
-      {error && (
-        <p className="text-xs text-destructive">{error}</p>
-      )}
     </div>
   );
 }
